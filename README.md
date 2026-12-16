@@ -1,28 +1,35 @@
 # Kesintili (Preemptive) EDF Tavuk Çiftliği
 
 ## Derleme ve çalıştırma
-    mkdir out
-    javac -d out src/*.java
-    java -cp out Main                 # GUI, 90 sn gerçek zamanlı
-    java -cp out Main --senaryo=2     # Tavuk0 S=10, Tavuk2 S=11, Tavuk8 S=12
-    java -cp out Main --esik=0        # erken yemleme kapalı (ödev metnindeki katı kural)
-    java -cp out Main --tick=200      # hızlı deneme (1 sn = 200 ms)
-    java -cp out Main --headless      # ekransız: grafik.png + gecmis.csv üretir
 
-Program bitince `grafik.png` (rapor için) ve `gecmis.csv` aynı klasöre yazılır.
+```bash
+mkdir -p out
+javac -d out *.java
+java -cp out Main
+java -cp out Main --senaryo=2
+java -cp out Main --esik=0
+java -cp out Main --tick=200
+java -cp out Main --headless
+```
+
+Program tamamlandığında çalışma dizininde grafik.png ve gecmis.csv dosyaları otomatik olarak oluşturulur.
 
 ## Dosyalar
-- Main.java            : giriş noktası, parametreler
-- SimConfig.java       : sabitler ve veri seti (C, T, S)
-- Chicken.java         : tavuk = Thread, kendi sayaçları, kovulma/tokluk hesabı
-- FeederMonitor.java   : yemlik = monitör = EDF çizelgeleyici (ReentrantLock + 2 Condition)
-- HistoryRecorder.java : saniyelik doygunluk kaydı, CSV
-- ChickenState.java / ChickenView.java : durum enum'u, GUI için anlık görüntü
-- ChickenPanel.java / MonitorFrame.java : Swing arayüzü
-- GraphPanel.java      : 90 sn'lik çizgi grafiği
 
-## Model varsayımları (hocaya doğrulatılacak)
-1. Başlangıçta 10 tavuk da tam tok.
-2. Yemlikte boş yer varsa kalan toklugu <= EŞİK (varsayılan 10 sn) olan tavuk acıkmadan yemeye girer (hocanın ekranında böyle görünüyor).
-3. Yüzde: tok iken +100 -> 0 (T boyunca), aç iken 0 -> -100 (S boyunca), yerken T*yenen/C kadar tokluk kazanır.
-4. EDF eşitliğinde küçük numaralı tavuk önce girer, büyük numaralı kovulur.
+- `Main.java`: Programın giriş noktası ve komut satırı parametreleri.
+- `SimConfig.java`: Simülasyon sabitleri ve tavuklara ait C, T, S değerleri.
+- `Chicken.java`: Tavukların iş parçacığı (Thread) yapısı ve durum yönetimi.
+- `ChickenState.java`: Tavukların durumlarını tanımlayan enum.
+- `ChickenView.java`: GUI için tavukların anlık durum bilgilerini tutan yapı.
+- `FeederMonitor.java`: Yemlik monitörü ve EDF çizelgeleme algoritması.
+- `HistoryRecorder.java`: Saniyelik durum kayıtları ve CSV oluşturma.
+- `ChickenPanel.java`: Tavuk bilgilerinin grafiksel gösterimi.
+- `MonitorFrame.java`: Ana Swing arayüzü.
+- `GraphPanel.java`: Simülasyon sonuçlarının çizgi grafikle gösterimi.
+
+## Model Varsayımları
+
+1. Simülasyon başlangıcında tüm tavukların tokluk seviyesi tamdır.
+2. Yemlikte boş kapasite bulunması durumunda, belirlenen eşik değere ulaşan tok tavuklar erken yemlemeye alınabilir.
+3. Tokluk yüzdesi, açlık yüzdesi ve yemek sırasında kazanılan tokluk değerleri simülasyon modelindeki matematiksel kurallara göre hesaplanır.
+4. EDF algoritmasında son tarih (deadline) değeri daha erken olan tavuk önceliklidir. Eşitlik durumunda tavuk numarasına göre öncelik belirlenir.

@@ -87,3 +87,5 @@ public final class SimConfig {
 
         return copy;
     }
+        private SimConfig() { }
+}

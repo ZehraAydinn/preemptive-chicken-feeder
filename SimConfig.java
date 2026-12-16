@@ -41,11 +41,7 @@ public final class SimConfig {
         { 7, 19, 10}   // Tavuk 9
     };
 
-    /**
-     * Veri setinin bir kopyasını verir.
-     * @param scenario 1 = ödevdeki orijinal veri
-     *                 2 = Tavuk0 S=10, Tavuk2 S=11, Tavuk8 S=12 yapılmış veri (ödevdeki soru)
-     */
+    
     
     /**
      * Veri setinin bir kopyasını verir.
@@ -85,7 +81,9 @@ public final class SimConfig {
             }
         }
 
-        return copy;
-    }
-        private SimConfig() { }
+       return copy;
+}
+
+private SimConfig() {
+}
 }

@@ -46,18 +46,44 @@ public final class SimConfig {
      * @param scenario 1 = ödevdeki orijinal veri
      *                 2 = Tavuk0 S=10, Tavuk2 S=11, Tavuk8 S=12 yapılmış veri (ödevdeki soru)
      */
+    
+    /**
+     * Veri setinin bir kopyasını verir.
+     * 1 = Hocanın verdiği standart veri seti
+     * 2 = Mevcut ikinci senaryo
+     * 3 = Zorlu senaryo
+     */
     public static int[][] dataset(int scenario) {
         int[][] copy = new int[BASE.length][];
+
         for (int i = 0; i < BASE.length; i++) {
             copy[i] = BASE[i].clone();
         }
+
         if (scenario == 2) {
             copy[0][2] = 10;
             copy[2][2] = 11;
             copy[8][2] = 12;
         }
+
+        if (scenario == 3) {
+            int[][] difficult = {
+                {10, 10, 10},
+                {15, 11, 20},
+                {15, 12, 11},
+                { 4, 13,  2},
+                { 5, 14,  1},
+                { 6, 15,  2},
+                { 8, 16,  3},
+                { 3, 17,  2},
+                {10, 18, 12},
+                { 7, 19,  3}
+            };
+
+            for (int i = 0; i < difficult.length; i++) {
+                copy[i] = difficult[i].clone();
+            }
+        }
+
         return copy;
     }
-
-    private SimConfig() { }
-}

@@ -1,18 +1,48 @@
 # Kesintili (Preemptive) EDF Tavuk Çiftliği
 
-## Derleme ve çalıştırma
+## Derleme ve Çalıştırma
+
+Projenin kaynak kodlarını derlemek için:
 
 ```bash
 mkdir -p out
 javac -d out *.java
-java -cp out Main
+```
+
+### Simülasyonu çalıştırma
+
+**Standart senaryo (Senaryo 1):**
+```bash
+java -cp out Main --senaryo=1
+```
+
+**Hocanın değiştirilmiş veri seti (Senaryo 2):**
+```bash
 java -cp out Main --senaryo=2
+```
+
+**Kendi oluşturduğum zorlayıcı senaryo (Senaryo 3):**
+```bash
+java -cp out Main --senaryo=3
+```
+
+**Erken beslemeyi kapatarak çalıştırma:**
+```bash
 java -cp out Main --esik=0
+```
+
+**Simülasyon hızını ayarlama (200 ms):**
+```bash
 java -cp out Main --tick=200
+```
+
+**Grafik penceresi açmadan çalıştırma:**
+```bash
 java -cp out Main --headless
 ```
 
-Program tamamlandığında çalışma dizininde grafik.png ve gecmis.csv dosyaları otomatik olarak oluşturulur.
+Program tamamlandığında çalışma dizininde `grafik.png` ve `gecmis.csv` dosyaları otomatik olarak oluşturulur.
+
 
 ## Dosyalar
 

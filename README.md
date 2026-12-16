@@ -23,7 +23,7 @@ java -cp out Main --senaryo=2
 
 **Kendi oluşturduğum zorlayıcı senaryo (Senaryo 3):**
 ```bash
-java -cp out Main --senaryo=3
+java -cp out Main --senaryo=3 --headless
 ```
 
 **Erken beslemeyi kapatarak çalıştırma:**
@@ -62,4 +62,4 @@ Program tamamlandığında çalışma dizininde `grafik.png` ve `gecmis.csv` dos
 1. Simülasyon başlangıcında tüm tavukların tokluk seviyesi tamdır.
 2. Yemlikte boş kapasite bulunması durumunda, belirlenen eşik değere ulaşan tok tavuklar erken yemlemeye alınabilir.
 3. Tokluk yüzdesi, açlık yüzdesi ve yemek sırasında kazanılan tokluk değerleri simülasyon modelindeki matematiksel kurallara göre hesaplanır.
-4. EDF algoritmasında son tarih (deadline) değeri daha erken olan tavuk önceliklidir. Eşitlik durumunda tavuk numarasına göre öncelik belirlenir.
+4. EDF algoritmasında son tarih (deadline) değeri daha erken olan tavuk önceliklidir.
